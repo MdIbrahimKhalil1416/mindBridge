@@ -12,6 +12,15 @@
 - MongoDB Atlas.
 - Gemini free API.
 
+## Architecture
+- Rules run in the browser and decide which nudge appears. Gemini never decides this.
+- The nudge card is rendered by our app as a separate component below the bot reply. It is never part of Gemini's answer text.
+- Session time and local hour come from the browser timer and clock. Gemini does not know them.
+- In Phase 3 Gemini will answer study questions. It receives only the last 8-10 sanitized messages, never the full history. Messages with serious phrases are never sent to Gemini.
+- Chat history is in localStorage only.
+- All nudge texts live only in `data/nudgeTexts.js`. All trigger logic lives only in `lib/triggers.js`.
+- How to add a trigger: see `docs/ADDING_A_TRIGGER.md`.
+
 ## Nudge logic
 - Rules in `lib/rules.js` decide which nudge appears.
 - Gemini only rewords an approved fallback text (`lib/fallbacks.js`).
